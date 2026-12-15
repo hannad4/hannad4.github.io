@@ -35,7 +35,7 @@ export default function Work() {
                 June 2025 - Current
               </time>
               <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                Senior Engineer - Southwest Radio Frequency Design Engineering - Verizon
+                Senior Engineer - Radio Frequency Design &amp; Planning, PSW Region - Verizon
               </h3>
               <ul class="list-disc px-4">
                 <li class="text-base font-normal text-gray-500 dark:text-gray-400 py-2.5">
@@ -150,7 +150,7 @@ export default function Work() {
                 January 2022 - December 2022
               </time>
               <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                Engineer II - Project Management, 5G Implementation - Verizon
+                Engineer II - Project Management, Tri-State Region - Verizon
               </h3>
               <ul class="list-disc px-4">
                 <li class="text-base font-normal text-gray-500 dark:text-gray-400 py-2.5">
