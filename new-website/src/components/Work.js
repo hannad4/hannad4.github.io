@@ -39,7 +39,7 @@ export default function Work() {
               </h3>
               <ul class="list-disc px-4">
                 <li class="text-base font-normal text-gray-500 dark:text-gray-400 py-2.5">
-                  Leading strategic RF network design and deployment for over 220,000 square miles across Arizona &amp; Nevada, optimizing network coverage and capacity
+                  Leading strategic RF network design and deployment for over 121,000 square miles across Arizona &amp; Nevada, optimizing network coverage and capacity
                 </li>
                 <li class="text-base font-normal text-gray-500 dark:text-gray-400 py-2.5">
                   Developing predictive RF propagation models and coverage plots via tools like ATOLL to create Radio Frequency Design Specifications (RFDS), guiding site planning and performance enhancements
