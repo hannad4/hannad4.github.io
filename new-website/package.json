@@ -28,6 +28,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "sync-resume": "node scripts/sync-resume.js",
+    "prebuild": "node scripts/sync-resume.js",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",

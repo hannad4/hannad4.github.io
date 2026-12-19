@@ -3,8 +3,6 @@ import { TypeAnimation } from "react-type-animation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 
-// link to create download for google drive resume: https://pbkvoeoo.paperform.co/   //
-
 export default function About() {
   return (
     <section id="about">
@@ -45,8 +43,8 @@ export default function About() {
             </a>
 
             <a
-              href="https://drive.google.com/uc?export=download&id=1L768gU8yYzwFEWoWFKwOVPO4zcG-Y4HA"
-              target="_blank"
+              href="/resume.pdf"
+              download="Daniel-Hanna-Resume.pdf"
               className="ml-4 inline-flex text-gray-400 bg-gray-800 border-0 py-2 px-6 focus:outline-none hover:bg-gray-700 hover:text-white rounded text-lg"
             >
               Download my Resume
