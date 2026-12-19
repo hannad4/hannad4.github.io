@@ -1,15 +1,11 @@
 import React from "react";
-import { CFooter, CLink } from "@coreui/react";
-import { faCode } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function Footer() {
   return (
-    <CFooter>
-      <div class="text-center px-2 py-10">
-        <br></br>
-        <span>Created with ReactJS, Tailwind, and FontAwesome</span>
+    <footer className="border-t border-gray-800 bg-gray-900">
+      <div className="section-shell py-8 text-center text-sm text-gray-500">
+        Created with ReactJS, Tailwind, and FontAwesome
       </div>
-    </CFooter>
+    </footer>
   );
 }

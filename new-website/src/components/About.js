@@ -5,39 +5,41 @@ import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 
 export default function About() {
   return (
-    <section id="about">
-      <div className="container sm:mx-auto md:mx-auto lg:mx-auto flex px-10 py-10 md:py-20 md:flex-row flex-col items-center snap-mandatory">
-        <div className="lg:flex-grow md:w-1/2 lg:pr-24 md:pr-16 flex flex-col md:items-start md:text-left mb-15 md:mb-0 items-center text-center">
-          <h1 className="title-font w-full flex sm:text-7xl text-5xl mb-4 font-medium text-white">
+    <section id="about" className="relative flex min-h-[100svh] flex-col">
+      <div className="section-shell flex flex-1 flex-col items-center justify-center gap-10 py-16 sm:gap-12 sm:py-20 lg:flex-row lg:justify-between lg:gap-16 lg:py-24">
+        <div className="flex w-full max-w-xl flex-col items-center text-center lg:items-start lg:text-left">
+          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl xl:text-6xl">
             Hey, I'm Danny
           </h1>
 
-          <TypeAnimation
-            speed={25}
-            deletionSpeed={35}
-            repeat={Infinity}
-            className="lg:inline-block inline-block sm:text-4xl text-2xl mb-4 font-medium"
-            sequence={[
-              // Same String at the start will only be typed once, initially
-              "I solve complex problems",
-              3000,
-              "I conceptualize innovative solutions",
-              3000,
-              "I plan strategically for success",
-              3000,
-              "I think critically & creatively",
-              3000,
-              "I collaborate to acheive results",
-              3000,
-              "I am committed to excellence",
-              15000,
-            ]}
-          />
+          <div className="mt-4 flex min-h-[4rem] w-full items-center justify-center sm:min-h-[3.5rem] lg:justify-start xl:min-h-[3rem]">
+            <TypeAnimation
+              speed={25}
+              deletionSpeed={35}
+              repeat={Infinity}
+              className="inline-block text-xl font-medium text-gray-200 sm:text-2xl xl:text-3xl"
+              sequence={[
+                // Same String at the start will only be typed once, initially
+                "I solve complex problems",
+                3000,
+                "I conceptualize innovative solutions",
+                3000,
+                "I plan strategically for success",
+                3000,
+                "I think critically & creatively",
+                3000,
+                "I collaborate to achieve results",
+                3000,
+                "I am committed to excellence",
+                15000,
+              ]}
+            />
+          </div>
 
-          <div className="flex justify-center py-10">
+          <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start">
             <a
               href="#ethics"
-              className="inline-flex text-white bg-green-700 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg scroll-smooth"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-green-700 px-6 py-2.5 text-base font-medium text-white transition-colors hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-400 sm:text-lg"
             >
               Learn more
             </a>
@@ -45,27 +47,28 @@ export default function About() {
             <a
               href="/resume.pdf"
               download="Daniel-Hanna-Resume.pdf"
-              className="ml-4 inline-flex text-gray-400 bg-gray-800 border-0 py-2 px-6 focus:outline-none hover:bg-gray-700 hover:text-white rounded text-lg"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-gray-800 px-6 py-2.5 text-base font-medium text-gray-300 transition-colors hover:bg-gray-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 sm:text-lg"
             >
               Download my Resume
             </a>
           </div>
         </div>
 
-        <div className="lg:max-w-lg lg:w-full md:w-1/2 w-5/6">
+        <div className="w-56 shrink-0 sm:w-64 lg:w-80 xl:w-96">
           <img
-            className="object-cover object-center rounded-full lg:max-w-lg lg:w-full"
-            alt="hero"
+            className="aspect-square w-full rounded-full object-cover shadow-2xl ring-1 ring-white/10"
+            alt="Daniel Hanna"
             src="profile.webp"
           />
         </div>
       </div>
 
-      <a href="#ethics">
-        <FontAwesomeIcon
-          icon={faAngleDown}
-          className="container mx-auto flex py-10 md:flex-row items-center sm:text-7xl text-5xl font-medium title-font text-white fa-bounce sm:w-full md:w-full"
-        />
+      <a
+        href="#ethics"
+        aria-label="Scroll to the next section"
+        className="mx-auto pb-8 text-3xl text-white transition-colors hover:text-gray-300"
+      >
+        <FontAwesomeIcon icon={faAngleDown} className="fa-bounce" />
       </a>
     </section>
   );

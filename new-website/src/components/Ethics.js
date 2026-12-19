@@ -6,97 +6,78 @@ import { BiRadar } from "react-icons/bi";
 import { CiDumbbell } from "react-icons/ci";
 import { VscCompassActive } from "react-icons/vsc";
 
+const principles = [
+  {
+    Icon: BiRadar,
+    title: "Versatile Insightfulness",
+    description:
+      "Maintaining the ability to perceive that there's a bigger picture, discerning the interconnectedness of various components, and applying this knowledge to make informed decisions.",
+  },
+  {
+    Icon: GiLevelEndFlag,
+    title: "Asset Leverage",
+    description:
+      "Understanding that it can't all be done solo. Using resources, connections, & tools to the best of my ability so goals and success can be achieved.",
+  },
+  {
+    Icon: VscCompassActive,
+    title: "Reflective Rebalancing",
+    description:
+      "Knowing that it is easy to get lost in the weeds. Recognizing the importance of reflecting on the goal, analyzing the current direction, & recalibrating with renewed focus and purpose towards the journey.",
+  },
+  {
+    Icon: CiDumbbell,
+    title: "Resiliency via Refinement",
+    description:
+      "Learning to bounce back and grow from setbacks is what forges growth for whatever comes next.",
+  },
+];
+
 export default function Ethics() {
   return (
-    <section id="ethics">
-      <div className="bg-gray-900 text-white py-24 sm:py-24">
-        <div className="mx-auto max-w-7xl px26 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center lg:text-center">
-            {/* <h2 className="text-base font-semibold leading-7 text-fuchsia-800">About Me</h2> */}
-            <a href="#stats">
-              <FontAwesomeIcon
-                icon={faAddressCard}
-                className="container mx-auto flex py-10 md:flex-row items-center sm:text-7xl text-5xl font-medium title-font text-white"
-              />
-            </a>
-
-            <p className="mt-2 text-3xl font-bold tracking-tight text-white-900 sm:text-4xl">
-              Who I am lies within these principles
-            </p>
-            <p className="text-base font-normal text-gray-300 dark:text-gray-300 mt-6">
-              The following tenets are what I have found to be my guide as I
-              personally and professionally develop through work and life.
-            </p>
+    <section id="ethics" className="section-padding">
+      <div className="section-shell">
+        <div className="mx-auto max-w-2xl text-center">
+          <div
+            className="mx-auto mb-6 flex h-14 w-14 items-center justify-center text-white"
+            aria-hidden="true"
+          >
+            <FontAwesomeIcon icon={faAddressCard} className="h-12 w-12" />
           </div>
 
-          <div className="mx-auto mt-16 max-w-2xl lg:mt-24 lg:max-w-7xl items-center">
-            <dl className="grid w-full p-5 grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-16 lg:gap-x-20 items-center lg:items-center">
-              <div className="relative pl-16 items-center lg:items-center">
-                <dt className="text-2xl leading-7 text-fuchsia-500">
-                  <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                    <BiRadar size={39} className="text-white" />
-                  </div>
-                  Versatile Insightfulness
-                </dt>
-                <dd className="mt-2 text-base leading-7 text-gray-400">
-                  Maintaining the ability to perceive that there's a bigger
-                  picture, discerning the interconnectedness of various
-                  components, and applying this knowledge to make informed
-                  decisions.
-                </dd>
-              </div>
-
-              <div className="relative pl-16">
-                <dt className="text-2xl leading-7 text-fuchsia-500">
-                  <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                    <GiLevelEndFlag size={39} className="text-white" />
-                  </div>
-                  Asset Leverage
-                </dt>
-                <dd className="mt-2 text-base leading-7 text-gray-400">
-                  Understanding that it can't all be done solo. Using resources,
-                  connections, & tools to the best of my ability so goals and
-                  success can be achieved.
-                </dd>
-              </div>
-
-              <div className="relative pl-16">
-                <dt className="text-2xl leading-7 text-fuchsia-500">
-                  <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                    <VscCompassActive size={39} className="text-white" />
-                  </div>
-                  Reflective Rebalancing
-                </dt>
-                <dd className="mt-2 text-base leading-7 text-gray-400">
-                  Knowing that it is easy to get lost in the weeds. Recognizing
-                  the importance of reflecting on the goal, analyzing the
-                  current direction, & recalibrating with renewed focus and
-                  purpose towards the journey.
-                </dd>
-              </div>
-
-              <div className="relative pl-16">
-                <dt className="text-2xl leading-7 text-fuchsia-500">
-                  <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg">
-                    <CiDumbbell size={39} className="text-white" />
-                  </div>
-                  Resiliency via Refinement
-                </dt>
-                <dd className="mt-2 text-base leading-7 text-gray-400">
-                  Learning to bounce back and grow from setbacks is what forges
-                  growth for whatever comes next.
-                </dd>
-              </div>
-            </dl>
-          </div>
-          <div className="mx-auto max-w-2xl lg:text-center">
-            {/* <h2 className="text-base font-semibold leading-7 text-fuchsia-800">About Me</h2> */}
-
-            <p className="text-base font-normal text-gray-650 dark:text-gray-650 mt-20 text-center lg:text-center">
-              Proof is in the pudding - keep scrolling to find out more
-            </p>
-          </div>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Who I am lies within these principles
+          </h2>
+          <p className="mx-auto mt-4 text-base font-normal leading-relaxed text-gray-300 sm:text-lg">
+            The following tenets are what I have found to be my guide as I
+            personally and professionally develop through work and life.
+          </p>
         </div>
+
+        <dl className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-x-12 gap-y-10 sm:mt-16 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
+          {principles.map(({ Icon, title, description }) => (
+            <div key={title} className="flex gap-5">
+              <div
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gray-800 text-white"
+                aria-hidden="true"
+              >
+                <Icon size={26} />
+              </div>
+              <div>
+                <dt className="text-xl font-semibold leading-7 text-fuchsia-500 sm:text-2xl">
+                  {title}
+                </dt>
+                <dd className="mt-2 text-base leading-7 text-gray-400">
+                  {description}
+                </dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-16 text-center text-sm text-gray-500 sm:text-base">
+          Proof is in the pudding - keep scrolling to find out more
+        </p>
       </div>
     </section>
   );
