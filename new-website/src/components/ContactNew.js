@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
+import emailjs from "@emailjs/browser";
 import {
   SiLinkedin,
   SiHandshake,
@@ -6,62 +7,13 @@ import {
   SiWhatsapp,
 } from "react-icons/si";
 
-const CONTACT_ENDPOINT = process.env.REACT_APP_CONTACT_ENDPOINT || "";
-const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY || "";
-const FORM_CONFIGURED = Boolean(CONTACT_ENDPOINT && TURNSTILE_SITE_KEY);
-const TURNSTILE_SCRIPT_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-let turnstileScriptPromise = null;
-
-function loadTurnstileScript() {
-  if (window.turnstile) {
-    return Promise.resolve(window.turnstile);
-  }
-  if (!turnstileScriptPromise) {
-    turnstileScriptPromise = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      const onLoad = () => {
-        if (window.turnstile) {
-          resolve(window.turnstile);
-        } else {
-          script.remove();
-          turnstileScriptPromise = null;
-          reject(new Error("Turnstile failed to initialise"));
-        }
-      };
-      const onError = () => {
-        script.remove();
-        turnstileScriptPromise = null;
-        reject(new Error("Turnstile failed to load"));
-      };
-      script.src = TURNSTILE_SCRIPT_SRC;
-      script.async = true;
-      script.defer = true;
-      script.addEventListener("load", onLoad, { once: true });
-      script.addEventListener("error", onError, { once: true });
-      document.head.appendChild(script);
-    });
-  }
-  return turnstileScriptPromise;
-}
-
 const inputClasses =
   "block w-full rounded-md border border-gray-600 bg-gray-900/50 px-3 py-2 text-sm text-gray-100 shadow-sm placeholder-gray-500 focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/30";
 
 export default function ContactNew() {
-  const form = useRef(null);
-  const turnstileContainer = useRef(null);
-  const widgetIdRef = useRef(null);
-  const [token, setToken] = useState("");
-  const [turnstileError, setTurnstileError] = useState(false);
-  const [widgetSize, setWidgetSize] = useState(null);
-  const [sending, setSending] = useState(false);
-
   function showErrorPopup() {
     // Create the popup element
     const popup = document.createElement("div");
-    popup.setAttribute("role", "alert");
     popup.classList.add(
       "fixed",
       "top-5",
@@ -95,7 +47,6 @@ export default function ContactNew() {
   function showGoodConfirmationPopup() {
     // Create the popup element
     const popup = document.createElement("div");
-    popup.setAttribute("role", "status");
     popup.classList.add(
       "fixed",
       "top-5",
@@ -125,144 +76,29 @@ export default function ContactNew() {
     }, 6000);
   }
 
-  // Turnstile's "flexible" widget refuses to shrink below 300px, so switch to
-  // the 150px-wide compact widget when the form column is narrower than that.
-  useEffect(() => {
-    if (!FORM_CONFIGURED) return undefined;
-    const el = turnstileContainer.current;
-    if (!el) return undefined;
+  const form = useRef();
 
-    const updateSize = () => {
-      const nextSize = el.clientWidth < 300 ? "compact" : "flexible";
-      setWidgetSize((prev) => (prev === nextSize ? prev : nextSize));
-    };
-
-    updateSize();
-    if (typeof ResizeObserver === "undefined") return undefined;
-    const observer = new ResizeObserver(updateSize);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!FORM_CONFIGURED || !widgetSize) return undefined;
-    let cancelled = false;
-    setToken("");
-    setTurnstileError(false);
-
-    loadTurnstileScript()
-      .then((turnstile) => {
-        if (
-          cancelled ||
-          !turnstileContainer.current ||
-          widgetIdRef.current !== null
-        ) {
-          return;
-        }
-        widgetIdRef.current = turnstile.render(turnstileContainer.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          theme: "dark",
-          size: widgetSize,
-          callback: (nextToken) => {
-            setToken(nextToken);
-            setTurnstileError(false);
-          },
-          "expired-callback": () => setToken(""),
-          "timeout-callback": () => setToken(""),
-          "error-callback": () => {
-            setToken("");
-            setTurnstileError(true);
-          },
-        });
-      })
-      .catch((error) => {
-        console.error("Turnstile failed to load:", error);
-        if (!cancelled) setTurnstileError(true);
-      });
-
-    return () => {
-      cancelled = true;
-      const widgetId = widgetIdRef.current;
-      widgetIdRef.current = null;
-      if (widgetId !== null && window.turnstile) {
-        try {
-          window.turnstile.remove(widgetId);
-        } catch (error) {
-          // Widget was already removed
-        }
-      }
-    };
-  }, [widgetSize]);
-
-  const resetTurnstile = useCallback(() => {
-    setToken("");
-    if (widgetIdRef.current !== null && window.turnstile) {
-      try {
-        window.turnstile.reset(widgetIdRef.current);
-      } catch (error) {
-        // Widget was already removed
-      }
-    }
-  }, []);
-
-  const sendEmail = async (e) => {
+  const sendEmail = (e) => {
     e.preventDefault();
-    if (sending || !FORM_CONFIGURED) return;
 
-    const formEl = form.current;
-    if (!formEl) return;
-    const data = new FormData(formEl);
-
-    // Honeypot: bots fill the hidden "website" field; silently pretend success.
-    if ((data.get("website") || "").toString().trim() !== "") {
-      formEl.reset();
-      showGoodConfirmationPopup();
-      return;
-    }
-
-    // Turnstile tokens are single-use; fetch a fresh one after every attempt.
-    if (!token) {
-      showErrorPopup();
-      resetTurnstile();
-      return;
-    }
-
-    const payload = {
-      name: (data.get("contacter_name") || "").toString(),
-      email: (data.get("contacter_email") || "").toString(),
-      subject: (data.get("contacter_subject") || "").toString(),
-      message: (data.get("contacter_message") || "").toString(),
-      website: "",
-      turnstileToken: token,
-    };
-
-    setSending(true);
-    try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      let result = null;
-      try {
-        result = await response.json();
-      } catch (error) {
-        result = null;
-      }
-      if (!response.ok || !result || result.ok !== true) {
-        throw new Error(
-          (result && result.error) || `Request failed with ${response.status}`
-        );
-      }
-      formEl.reset();
-      showGoodConfirmationPopup();
-    } catch (error) {
-      console.error("Contact form submission failed:", error);
-      showErrorPopup();
-    } finally {
-      setSending(false);
-      resetTurnstile();
-    }
+    emailjs
+      .sendForm(
+        "service_x9q5tk9",
+        "template_75gr00i",
+        form.current,
+        "d0XKTBBeNcqMotKau"
+      )
+      .then(
+        (result) => {
+          console.log(result.text);
+          e.target.reset();
+          showGoodConfirmationPopup();
+        },
+        (error) => {
+          console.log(error.text);
+          showErrorPopup();
+        }
+      );
   };
 
   return (
@@ -376,133 +212,65 @@ export default function ContactNew() {
             </div>
 
             <div className="w-full">
-              {!FORM_CONFIGURED ? (
-                <div className="flex h-full min-h-[18rem] flex-col justify-center rounded-xl border border-dashed border-gray-600 bg-gray-900/40 p-6">
-                  <p className="text-base font-semibold text-white">
-                    Contact form is being reconfigured
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                    In the meantime, email me directly at{" "}
-                    <a
-                      href="mailto:hello@dannyhanna.com"
-                      className="font-semibold text-fuchsia-400 underline underline-offset-2 hover:text-fuchsia-300"
-                    >
-                      hello@dannyhanna.com
-                    </a>
-                    .
-                  </p>
-                </div>
-              ) : (
-                <form ref={form} onSubmit={sendEmail} className="space-y-5">
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-gray-300">
-                      Your Name
-                    </span>
-                    <input
-                      name="contacter_name"
-                      type="text"
-                      autoComplete="name"
-                      maxLength={100}
-                      className={inputClasses}
-                      placeholder="Jordan Smith"
-                      required
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-gray-300">
-                      Email Address
-                    </span>
-                    <input
-                      name="contacter_email"
-                      type="email"
-                      autoComplete="email"
-                      maxLength={254}
-                      className={inputClasses}
-                      placeholder="jordan.smith@example.com"
-                      required
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-gray-300">
-                      Subject
-                    </span>
-                    <input
-                      name="contacter_subject"
-                      type="text"
-                      maxLength={200}
-                      className={inputClasses}
-                      placeholder="I want to chat!"
-                      required
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-gray-300">
-                      Message
-                    </span>
-                    <textarea
-                      name="contacter_message"
-                      maxLength={5000}
-                      className={inputClasses}
-                      rows={4}
-                      placeholder="Drop your thoughts here..."
-                      required
-                    ></textarea>
-                  </label>
-
-                  {/* Honeypot field: hidden from people, tempting to bots */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
-                  >
-                    <label>
-                      Website
-                      <input
-                        type="text"
-                        name="website"
-                        tabIndex={-1}
-                        autoComplete="off"
-                      />
-                    </label>
-                  </div>
-
-                  <div
-                    ref={turnstileContainer}
-                    className={`flex w-full justify-start ${
-                      widgetSize === "compact"
-                        ? "min-h-[140px]"
-                        : "min-h-[65px]"
-                    }`}
+              <form ref={form} onSubmit={sendEmail} className="space-y-5">
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-medium text-gray-300">
+                    Your Name
+                  </span>
+                  <input
+                    name="contacter_name"
+                    type="text"
+                    className={inputClasses}
+                    placeholder="Jordan Smith"
+                    required
                   />
-
-                  {turnstileError && (
-                    <p
-                      role="alert"
-                      className="text-sm leading-relaxed text-amber-300"
-                    >
-                      Verification couldn't load. Disable any script blocker
-                      for this page, or email{" "}
-                      <a
-                        href="mailto:hello@dannyhanna.com"
-                        className="font-semibold underline underline-offset-2 hover:text-amber-200"
-                      >
-                        hello@dannyhanna.com
-                      </a>
-                      .
-                    </p>
-                  )}
-
-                  <div className="pt-1">
-                    <button
-                      type="submit"
-                      disabled={sending || !token}
-                      aria-busy={sending}
-                      className="inline-flex h-11 items-center justify-center rounded-lg bg-fuchsia-500 px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-fuchsia-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-fuchsia-500"
-                    >
-                      {sending ? "Sending…" : "Send"}
-                    </button>
-                  </div>
-                </form>
-              )}
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-medium text-gray-300">
+                    Email Address
+                  </span>
+                  <input
+                    name="contacter_email"
+                    type="email"
+                    className={inputClasses}
+                    placeholder="jordan.smith@example.com"
+                    required
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-medium text-gray-300">
+                    Subject
+                  </span>
+                  <input
+                    name="contacter_subject"
+                    type="text"
+                    className={inputClasses}
+                    placeholder="I want to chat!"
+                    required
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-medium text-gray-300">
+                    Message
+                  </span>
+                  <textarea
+                    name="contacter_message"
+                    className={inputClasses}
+                    rows={4}
+                    placeholder="Drop your thoughts here..."
+                    required
+                  ></textarea>
+                </label>
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    value="Send"
+                    className="inline-flex h-11 items-center justify-center rounded-lg bg-fuchsia-500 px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-fuchsia-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300"
+                  >
+                    Send
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
