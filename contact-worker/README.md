@@ -40,9 +40,9 @@ In the Cloudflare dashboard → **Turnstile** → **Add widget**:
 
 **Option A — Cloudflare dashboard (no tools needed):**
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Create Worker**.
+1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Start with Hello World!** → **Get started**. (The dashboard no longer shows a separate “Create Worker” button.)
 2. Name it `contact-relay` (or anything you like) and deploy the starter.
-3. **Edit code**, replace everything with the contents of `worker.js`, and deploy.
+3. Open the Worker → **Edit code**, replace everything with the contents of `worker.js`, and deploy.
 4. Worker → **Settings → Variables and Secrets**:
    - Secret `EMAILJS_PRIVATE_KEY` = private key from step 1
    - Secret `TURNSTILE_SECRET_KEY` = Turnstile secret key from step 2
